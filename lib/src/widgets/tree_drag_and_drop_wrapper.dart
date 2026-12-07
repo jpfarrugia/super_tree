@@ -184,6 +184,12 @@ class _TreeDragAndDropWrapperState<T> extends State<TreeDragAndDropWrapper<T>> {
         return nearestEdge;
       }
     }
+    else //If edge is invalid, attempt inside 
+    {
+      if (_isValidDrop(payload, NodeDropPosition.inside)) {
+        return NodeDropPosition.inside;
+      }
+    }
 
     return null;
   }
